@@ -3,12 +3,13 @@ body{
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    font-family: sans-serif;
 }
 
 header{
     height: 100px;
     width: 100%;
-    background-color: #1f2830;
+    background-color: #272744;
     display: flex;
     align-items: center;
     padding-left:30px ;
@@ -20,7 +21,8 @@ header img{
 
 main{
     flex: 1;
-    background-color: #12171c;
+    background-color: #1a1a2e;
+    padding: 5px;
 }
 
 
@@ -29,5 +31,39 @@ footer{
     margin: 0%;
     height: 100px;
     width: 100%;
-    background-color: #1f2830;
+    background-color: #272744;
 }
+
+ h1 {
+      text-align: center;
+      color: white;
+    }
+
+    .grid {
+        display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 1rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+     .card {
+      background: #16213e;
+      border: 1px solid #0f3460;
+      border-radius: 12px;
+      padding: 1.2rem;
+      text-align: center;
+    }
+
+    .card-number {
+      font-size: 0.75rem;
+      color: #8892b0;
+    }
+
+    .card-name {
+      font-size: 1rem;
+      font-weight: bold;
+      margin-top: 0.4rem;
+      text-transform: capitalize;
+      color: white;
+    }
