@@ -1,0 +1,345 @@
+.card {
+    border: 1px solid #0f3460;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: center;
+}
+
+.card-number {
+    font-size: 0.75rem;
+    color: white;
+    font-weight: bold;
+}
+
+.card-name {
+    font-size: 1rem;
+    font-weight: bold;
+    margin-top: 0.4rem;
+    text-transform: capitalize;
+    color: white;
+}
+
+.card>img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.card-info {
+    background-color: #1a1a2e;
+    padding: 0.6rem;
+    position: relative;
+}
+
+.card:hover {
+    cursor: url('/img/pokedex_cursor.png'), auto;
+}
+
+.grass:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(4, 170, 73, 0.5);
+
+}
+
+.fire:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(212, 50, 10, 0.5);
+
+}
+
+.water:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(13, 106, 182, 0.5);
+
+}
+
+.bug:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(2, 70, 30, 0.5);
+
+}
+
+.normal:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(103, 109, 106, 0.5);
+
+}
+
+.electric:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(239, 255, 8, 0.808);
+
+}
+
+.flying:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(133, 136, 134, 0.5);
+
+}
+
+.fairy:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(236, 43, 236, 0.5);
+
+}
+
+.ground:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(88, 70, 19, 0.5);
+
+}
+
+.poison:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(175, 25, 212, 0.5);
+
+}
+
+.psychic:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(250, 105, 214, 0.5);
+
+}
+
+.fighting:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(175, 17, 83, 0.5);
+}
+
+.rock:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(172, 161, 113, 0.5);
+}
+
+.dark:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(59, 40, 61, 0.5);
+}
+
+.ghost:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(54, 86, 136, 0.5);
+}
+
+
+.ghost {
+    background-image: url("/img/background_ghost.jpg");
+    background-size: auto;
+    background-position: center;
+
+}
+
+.dark {
+    background-image: url("/img/background_dark.jpg");
+    background-size: auto;
+    background-position: center;
+
+}
+
+.rock {
+    background-image: url("/img/background_rock.jpg");
+    background-size: auto;
+    background-position: center;
+
+}
+
+.fighting {
+    background-image: url("/img/background_fighting.jpg");
+    background-size: auto;
+    background-position: center;
+
+}
+
+.water {
+    background-image: url("/img/background_water.jpg");
+    background-size: auto;
+    background-position: center;
+
+}
+
+.fire {
+    background-image: url("/img/background_fire.jpg");
+    background-size: auto;
+    background-position: center;
+}
+
+.flying {
+    background-image: url("/img/background_air.jpg");
+    background-size: auto;
+    background-position: center;
+}
+
+.grass {
+    background-image: url("/img/background_grass.jpg");
+    background-size: auto;
+    background-position: center;
+}
+
+.normal {
+    background-image: url("/img/background_normal.jpg");
+    background-size: auto;
+    background-position: center;
+}
+
+.bug {
+    background-image: url("/img/background_bug.jpg");
+    background-size: auto;
+    background-position: center;
+}
+
+.poison {
+    background-image: url("/img/background_poison.jpg");
+    background-size: auto;
+    background-position: center;
+}
+
+.ground {
+    background-image: url("/img/background_ground.jpg");
+    background-size: auto;
+    background-position: center;
+}
+
+.fairy {
+    background-image: url("/img/background_fairy.jpg");
+    background-size: auto;
+    background-position: center;
+}
+
+.electric {
+    background-image: url("/img/background_electric.jpg");
+    background-size: auto;
+    background-position: center;
+}
+
+.psychic {
+    background-image: url("/img/background_psychic.jpg");
+    background-size: auto;
+    background-position: center;
+}
+
+
+
+/*Dialog style*/
+
+.dialog-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    gap: 1rem;
+}
+
+.dialog-box {
+    background: #16213e;
+    border: 1px solid #0f3460;
+    border-radius: 16px;
+    padding: 2rem;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+    position: relative;
+}
+
+.dialog-box img {
+    width: 160px;
+    height: 160px;
+    object-fit: contain;
+}
+
+.dialog-box h2 {
+    text-transform: capitalize;
+    font-size: 1.5rem;
+    margin: 0.5rem 0;
+    color: white;
+}
+
+.dialog-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.dialog-types {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    margin: 0.5rem 0;
+}
+
+.type-badge {
+    padding: 0.2rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-transform: capitalize;
+    color: white;
+}
+
+.dialog-info {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    color: #8892b0;
+    font-size: 0.9rem;
+    margin: 0.5rem 0;
+}
+
+.dialog-stats {
+    margin-top: 1rem;
+    text-align: left;
+}
+
+.dialog-stat {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.3rem 0;
+    border-bottom: 1px solid #0f3460;
+    font-size: 0.85rem;
+    text-transform: capitalize;
+    color: white;
+}
+
+.dialog-box {
+    position: relative;
+}
+
+.dialog-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background 0.2s;
+    z-index: 10;
+}
+
+.dialog-nav:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+.dialog-nav:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+.dialog-nav-left {
+    left: 10px;
+}
+
+.dialog-nav-right {
+    right: 10px;
+}
