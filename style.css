@@ -4,6 +4,7 @@ body {
     display: flex;
     flex-direction: column;
     font-family: sans-serif;
+    
 }
 
 header {
@@ -12,7 +13,16 @@ header {
     background-color: #272744;
     display: flex;
     align-items: center;
-    padding-left: 30px;
+    padding:0px 40px; 
+}
+
+#header_content{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1440px;
+    width: 100%;
+    margin:0 auto ;
 }
 
 header img {
@@ -44,7 +54,7 @@ h1 {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
     gap: 1rem;
-    max-width: 1000px;
+    max-width: 1440px;
     margin: 0 auto;
     padding: 20px;
 }
@@ -56,6 +66,10 @@ h1 {
     top: 3px;
     left: 5px;
 
+}
+
+#search{
+    margin: ;
 }
 
 
