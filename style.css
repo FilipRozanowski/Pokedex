@@ -94,72 +94,124 @@ h1 {
     position: relative;
 }
 
-.card:hover{
+.card:hover {
     cursor: url('/img/pokedex_cursor.png'), auto;
 }
 
-    .grass:hover{
-     transform: scale(1.05);
+.grass:hover {
+    transform: scale(1.05);
     box-shadow: 0 0 20px rgba(4, 170, 73, 0.5);
 
 }
 
- .fire:hover{
-     transform: scale(1.05);
+.fire:hover {
+    transform: scale(1.05);
     box-shadow: 0 0 20px rgba(212, 50, 10, 0.5);
 
 }
 
- .water:hover{
-     transform: scale(1.05);
+.water:hover {
+    transform: scale(1.05);
     box-shadow: 0 0 20px rgba(13, 106, 182, 0.5);
 
 }
 
- .bug:hover{
-     transform: scale(1.05);
+.bug:hover {
+    transform: scale(1.05);
     box-shadow: 0 0 20px rgba(2, 70, 30, 0.5);
 
 }
 
- .normal:hover{
-     transform: scale(1.05);
+.normal:hover {
+    transform: scale(1.05);
     box-shadow: 0 0 20px rgba(103, 109, 106, 0.5);
 
 }
 
- .electric:hover{
-     transform: scale(1.05);
+.electric:hover {
+    transform: scale(1.05);
     box-shadow: 0 0 20px rgba(239, 255, 8, 0.808);
 
 }
 
- .flying:hover{
-     transform: scale(1.05);
+.flying:hover {
+    transform: scale(1.05);
     box-shadow: 0 0 20px rgba(133, 136, 134, 0.5);
 
 }
 
- .fairy:hover{
-     transform: scale(1.05);
+.fairy:hover {
+    transform: scale(1.05);
     box-shadow: 0 0 20px rgba(236, 43, 236, 0.5);
 
 }
 
- .ground:hover{
-     transform: scale(1.05);
+.ground:hover {
+    transform: scale(1.05);
     box-shadow: 0 0 20px rgba(88, 70, 19, 0.5);
 
 }
 
- .poison:hover{
-     transform: scale(1.05);
+.poison:hover {
+    transform: scale(1.05);
     box-shadow: 0 0 20px rgba(175, 25, 212, 0.5);
 
 }
 
+.psychic:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(250, 105, 214, 0.5);
+
+}
+
+.fighting:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(175, 17, 83, 0.5);
+}
+
+.rock:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(172, 161, 113, 0.5);
+}
+
+.dark:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(59, 40, 61, 0.5);
+}
+
+.ghost:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(54, 86, 136, 0.5);
+}
 
 
+.ghost {
+    background-image: url("/img/background_ghost.jpg");
+    background-size: auto;
+    background-position: center;
+
+}
+
+.dark {
+    background-image: url("/img/background_dark.jpg");
+    background-size: auto;
+    background-position: center;
+
+}
+
+.rock {
+    background-image: url("/img/background_rock.jpg");
+    background-size: auto;
+    background-position: center;
+
+}
+
+.fighting {
+    background-image: url("/img/background_fighting.jpg");
+    background-size: auto;
+    background-position: center;
+
+}
 
 .water {
     background-image: url("/img/background_water.jpg");
@@ -218,6 +270,12 @@ h1 {
 
 .electric {
     background-image: url("/img/background_electric.jpg");
+    background-size: auto;
+    background-position: center;
+}
+
+.psychic {
+    background-image: url("/img/background_psychic.jpg");
     background-size: auto;
     background-position: center;
 }
@@ -384,6 +442,36 @@ body {
 
 /*loadMore button style*/
 
-/* From Uiverse.io by TaniaDou */ 
+#loadMore {
+    background-color: transparent;
+    border: 0.2em solid #272744;
+    border-radius: 0.9375em;
+    box-sizing: border-box;
+    color: #3B3B3B;
+    cursor: pointer;
+    display: inline-block;
+    margin: 20px 0px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: normal;
+    min-height: 3.75em;
+    min-width: 0;
+    outline: none;
+    padding: 1em 2.3em;
+    text-align: center;
+    transition: all 300ms cubic-bezier(.23, 1, 0.32, 1);
+    color: #fff;
+}
 
 
+
+#loadMore:hover {
+    color: #fff;
+    box-shadow: rgba(0, 0, 0, 0.25) 0 8px 15px;
+    transform: translateY(-2px);
+}
+
+#button_zone {
+    display: flex;
+    justify-content: center;
+}

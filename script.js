@@ -1,12 +1,13 @@
 const grid = document.getElementById('pokedex-grid');
 const CACHE_KEY = 'pokedex_data';
-const CACHE_KEY_ALL = 'pokedex_all_names'; 
+const CACHE_KEY_ALL = 'pokedex_all_names';
 
 let currentOffset = 0;
 const renderAmount = 20;
 let isLoading = false;
 
 function loadSpinner(show) {
+    document.getElementById('loadMore').style.display = 'none';
     document.getElementById('loading').style.display = show ? 'block' : 'none';
 }
 
@@ -16,6 +17,7 @@ async function mainLoading() {
     await loadAllNames();
     await loadPokemon();
     loadSpinner(false);
+    document.getElementById('loadMore').style.display = 'flex';
 }
 
 function delay(ms) {
@@ -37,8 +39,8 @@ async function loadAllNames() {
     // Nur Name + ID speichern – sehr klein
     const allNames = data.results.map((pokemon, index) => ({
         name: pokemon.name,
-        id:   index + 1,
-        url:  pokemon.url
+        id: index + 1,
+        url: pokemon.url
     }));
 
     localStorage.setItem(CACHE_KEY_ALL, JSON.stringify(allNames));
@@ -51,7 +53,7 @@ async function loadPokemon() {
             console.log('Pokemon werden bereits geladen.');
             return;
         }
-        isLoading = true; 
+        isLoading = true;
         let allDetails = JSON.parse(localStorage.getItem(CACHE_KEY) || '[]');
 
         if (allDetails.length < currentOffset + renderAmount) {
@@ -67,11 +69,11 @@ async function loadPokemon() {
             const rawDetails = await Promise.all(requests);
 
             const newDetails = rawDetails.map(details => ({
-                id:     details.id,
-                name:   details.name,
+                id: details.id,
+                name: details.name,
                 sprite: details.sprites.front_default,
-                type:   details.types[0].type.name,
-                url:    `https://pokeapi.co/api/v2/pokemon/${details.id}`
+                type: details.types[0].type.name,
+                url: `https://pokeapi.co/api/v2/pokemon/${details.id}`
             }));
 
             allDetails = [...allDetails, ...newDetails];
