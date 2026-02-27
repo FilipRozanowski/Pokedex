@@ -59,9 +59,6 @@ async function fetchAndCacheAllNames() {
 }
 
 
-
-
-
 // RENDER CARD 
 
 function renderCard(pokemonData, globalIndex) {
@@ -71,7 +68,6 @@ function renderCard(pokemonData, globalIndex) {
     card.addEventListener('click', () => openPokemonDialog(pokemonData.url, pokemonData.name, globalIndex));
     pokemonGrid.appendChild(card);
 }
-
 
 
 initPokedex();
