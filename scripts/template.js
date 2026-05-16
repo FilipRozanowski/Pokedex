@@ -1,7 +1,7 @@
 function buildCardTemplate(pokemonData) {
     return `
         <div class="card-info">
-            <img class="info_img" src="/img/pokeball_info.png">
+            <img class="info_img" src="img/pokeball_info.png">
             <div class="card-number">#${String(pokemonData.id).padStart(3, '0')}</div>
         </div>
         <img src="${pokemonData.sprite}" alt="${pokemonData.name}" />

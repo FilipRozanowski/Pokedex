@@ -32,7 +32,7 @@
 }
 
 .card:hover {
-    cursor: url('/img/pokedex_cursor.png'), auto;
+    cursor: url('img/pokedex_cursor.png'), auto;
 }
 
 .grass:hover {
@@ -123,96 +123,96 @@
 
 
 .ghost {
-    background-image: url("/img/background_ghost.jpg");
+    background-image: url("../img/background_ghost.jpg");
     background-size: auto;
     background-position: center;
 
 }
 
 .dark {
-    background-image: url("/img/background_dark.jpg");
+    background-image: url("../img/background_dark.jpg");
     background-size: auto;
     background-position: center;
 
 }
 
 .rock {
-    background-image: url("/img/background_rock.jpg");
+    background-image: url("../img/background_rock.jpg");
     background-size: auto;
     background-position: center;
 
 }
 
 .fighting {
-    background-image: url("/img/background_fighting.jpg");
+    background-image: url("../img/background_fighting.jpg");
     background-size: auto;
     background-position: center;
 
 }
 
 .water {
-    background-image: url("/img/background_water.jpg");
+    background-image: url("../img/background_water.jpg");
     background-size: auto;
     background-position: center;
 
 }
 
 .fire {
-    background-image: url("/img/background_fire.jpg");
+    background-image: url("../img/background_fire.jpg");
     background-size: auto;
     background-position: center;
 }
 
 .flying {
-    background-image: url("/img/background_air.jpg");
+    background-image: url("../img/background_air.jpg");
     background-size: auto;
     background-position: center;
 }
 
 .grass {
-    background-image: url("/img/background_grass.jpg");
+    background-image: url("../img/background_grass.jpg");
     background-size: auto;
     background-position: center;
 }
 
 .normal {
-    background-image: url("/img/background_normal.jpg");
+    background-image: url("../img/background_normal.jpg");
     background-size: auto;
     background-position: center;
 }
 
 .bug {
-    background-image: url("/img/background_bug.jpg");
+    background-image: url("../img/background_bug.jpg");
     background-size: auto;
     background-position: center;
 }
 
 .poison {
-    background-image: url("/img/background_poison.jpg");
+    background-image: url("../img/background_poison.jpg");
     background-size: auto;
     background-position: center;
 }
 
 .ground {
-    background-image: url("/img/background_ground.jpg");
+    background-image: url("../img/background_ground.jpg");
     background-size: auto;
     background-position: center;
 }
 
 .fairy {
-    background-image: url("/img/background_fairy.jpg");
+    background-image: url("../img/background_fairy.jpg");
     background-size: auto;
     background-position: center;
 }
 
 .electric {
-    background-image: url("/img/background_electric.jpg");
+    background-image: url("../img/background_electric.jpg");
     background-size: auto;
     background-position: center;
 }
 
 .psychic {
-    background-image: url("/img/background_psychic.jpg");
+    background-image: url("../img/background_psychic.jpg");
     background-size: auto;
     background-position: center;
 }
