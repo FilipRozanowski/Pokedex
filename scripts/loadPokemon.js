@@ -1,5 +1,13 @@
-// LOAD POKEMON 
-
+/**
+ * Loads the next batch of Pokemon from PokéAPI (or from the local cache when
+ * possible) and renders them into the grid.
+ *
+ * Guarded by the `isFetching` flag so that rapid button clicks or scroll
+ * events cannot trigger overlapping requests.
+ *
+ * @async
+ * @returns {Promise<void>}
+ */
 async function loadNextPokemonBatch() {
     if (isFetching) return;
     isFetching = true;
@@ -18,11 +26,29 @@ async function loadNextPokemonBatch() {
 }
 
 
+/**
+ * Reads and parses the cached Pokemon detail array from localStorage.
+ *
+ * @returns {Array<{id: number, name: string, sprite: string, type: string, url: string}>}
+ *   The cached array, or an empty array when no cache entry exists.
+ */
 function getCachedDetails() {
     return JSON.parse(localStorage.getItem(CACHE_KEY_DETAILS) || '[]');
 }
 
 
+/**
+ * Ensures the cache contains at least `currentOffset + RENDER_AMOUNT` entries.
+ * If the cache is already large enough the function returns it unchanged;
+ * otherwise it fetches the missing batch from PokéAPI, merges it, persists the
+ * result, and returns the updated array.
+ *
+ * @async
+ * @param {Array<{id: number, name: string, sprite: string, type: string, url: string}>} cachedDetails
+ *   The current contents of the detail cache.
+ * @returns {Promise<Array<{id: number, name: string, sprite: string, type: string, url: string}>>}
+ *   The (potentially extended) detail array.
+ */
 async function ensureDetailsCached(cachedDetails) {
     if (cachedDetails.length >= currentOffset + RENDER_AMOUNT) return cachedDetails;
 
@@ -36,6 +62,15 @@ async function ensureDetailsCached(cachedDetails) {
 }
 
 
+/**
+ * Fetches full detail data for a list of Pokemon in parallel and maps each
+ * response to a normalized card-data object.
+ *
+ * @async
+ * @param {Array<{name: string, url: string}>} pokemonList - Minimal list entries from the PokéAPI list endpoint.
+ * @returns {Promise<Array<{id: number, name: string, sprite: string, type: string, url: string}>>}
+ *   Normalized card-data objects, one per entry in `pokemonList`.
+ */
 async function fetchDetailsBatch(pokemonList) {
     const requests = pokemonList.map(pokemon => fetch(pokemon.url).then(r => r.json()));
     const rawDetails = await Promise.all(requests);
@@ -43,6 +78,14 @@ async function fetchDetailsBatch(pokemonList) {
 }
 
 
+/**
+ * Transforms a raw PokéAPI Pokemon response into the minimal shape needed
+ * to render a card.
+ *
+ * @param {Object} details - Raw response object from `/api/v2/pokemon/{id}`.
+ * @returns {{id: number, name: string, sprite: string, type: string, url: string}}
+ *   Normalized card data.
+ */
 function mapToCardData(details) {
     return {
         id: details.id,
@@ -54,6 +97,14 @@ function mapToCardData(details) {
 }
 
 
+/**
+ * Renders the current page slice from the full detail array.
+ * Reads `currentOffset` and `RENDER_AMOUNT` to determine the slice bounds,
+ * then calls `renderCard` for each entry.
+ *
+ * @param {Array<{id: number, name: string, sprite: string, type: string, url: string}>} allDetails
+ *   The complete cached detail array.
+ */
 function renderPokemonBatch(allDetails) {
     allDetails
         .slice(currentOffset, currentOffset + RENDER_AMOUNT)
