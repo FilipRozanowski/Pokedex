@@ -1,3 +1,9 @@
+/**
+ * Builds the inner HTML for a Pokemon card.
+ *
+ * @param {{id: number, name: string, sprite: string}} pokemonData - Normalized card data.
+ * @returns {string} HTML string containing the card number, sprite image, and name.
+ */
 function buildCardTemplate(pokemonData) {
     return `
         <div class="card-info">
@@ -12,6 +18,12 @@ function buildCardTemplate(pokemonData) {
 }
 
 
+/**
+ * Builds a single stat row for the detail dialog.
+ *
+ * @param {{stat: {name: string}, base_stat: number}} stat - Raw stat entry from the PokéAPI response.
+ * @returns {string} HTML string for one stat row (name + value).
+ */
 function buildStatTemplate(stat) {
     return `
         <div class="dialog-stat">
@@ -22,6 +34,19 @@ function buildStatTemplate(stat) {
 }
 
 
+/**
+ * Builds the complete inner HTML for the Pokemon detail dialog.
+ *
+ * Includes the official artwork, name, type badges, physical info (height/weight),
+ * base stats, and left/right navigation arrows. Navigation buttons are
+ * automatically disabled at the boundaries of the Pokemon list.
+ *
+ * @param {Object} pokemonData - Raw PokéAPI response for the Pokemon.
+ * @param {string} name - Display name of the Pokemon.
+ * @param {number} currentIndex - Zero-based index used to check navigation boundaries.
+ * @param {number} totalCount - Total number of Pokemon (used to disable the right arrow on the last entry).
+ * @returns {string} HTML string for the dialog contents.
+ */
 function buildDialogTemplate(pokemonData, name, currentIndex, totalCount) {
     const statsHtml = pokemonData.stats.map(buildStatTemplate).join('');
     const typesHtml = pokemonData.types.map(buildTypeTemplate).join('');
@@ -44,11 +69,25 @@ function buildDialogTemplate(pokemonData, name, currentIndex, totalCount) {
 }
 
 
+/**
+ * Builds a type badge element for a single type entry.
+ *
+ * The `typeEntry.type.name` value is used both as the badge label and as a CSS
+ * class, which maps to a type-specific colour defined in `pokecard.css`.
+ *
+ * @param {{type: {name: string}}} typeEntry - A single entry from `pokemon.types`.
+ * @returns {string} HTML string for the type badge `<span>`.
+ */
 function buildTypeTemplate(typeEntry) {
     return `<span class="type-badge ${typeEntry.type.name}">${typeEntry.type.name}</span>`;
 }
 
 
+/**
+ * Builds a full-width "no results" message for the Pokemon grid.
+ *
+ * @returns {string} HTML string containing the localised empty-state message.
+ */
 function buildNoResultsTemplate() {
     return `<p style="color:white; text-align:center; grid-column: 1/-1;">Kein Pokémon gefunden.</p>`;
 }

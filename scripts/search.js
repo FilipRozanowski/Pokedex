@@ -1,5 +1,10 @@
-// SEARCH 
-
+/**
+ * Attaches a debounced `input` listener to the search field (`#query`).
+ *
+ * - Queries shorter than 3 characters are ignored.
+ * - An empty query resets the grid to the default (paginated) view.
+ * - Otherwise the search is triggered 300 ms after the user stops typing.
+ */
 function setupSearchListener() {
     const searchInput = document.getElementById('query');
     let debounceTimer;
@@ -16,6 +21,12 @@ function setupSearchListener() {
 }
 
 
+/**
+ * Clears the search state and restores the paginated default view.
+ *
+ * Re-renders all currently cached Pokemon cards and resets `currentOffset`
+ * so the next "Load more" click fetches the correct batch.
+ */
 function resetToDefaultView() {
     isSearchActive = false;
     pokemonGrid.innerHTML = '';
@@ -28,6 +39,17 @@ function resetToDefaultView() {
 }
 
 
+/**
+ * Filters the full names cache by the given query string, fetches details for
+ * matching Pokemon, and renders the results.
+ *
+ * Shows a "not found" message when no Pokemon names contain the query.
+ * Hides the "Load more" button while search results are displayed.
+ *
+ * @async
+ * @param {string} query - Lowercase search string (minimum 3 characters).
+ * @returns {Promise<void>}
+ */
 async function searchPokemonByName(query) {
     isSearchActive = true;
     document.getElementById('loadMore').style.display = 'none';
@@ -50,6 +72,19 @@ async function searchPokemonByName(query) {
 }
 
 
+/**
+ * Resolves detail data for a list of matching Pokemon.
+ *
+ * For each entry the cache is checked first; only uncached Pokemon trigger a
+ * network request. Requests are made in parallel. Entries that fail or return
+ * a non-OK response are silently filtered out.
+ *
+ * @async
+ * @param {Array<{name: string, id: number, url: string}>} matchingPokemon
+ *   Filtered entries from the names cache.
+ * @returns {Promise<Array<{id: number, name: string, sprite: string, type: string, url: string}>>}
+ *   Resolved detail objects, with failed entries removed.
+ */
 async function fetchSearchResults(matchingPokemon) {
     const cachedDetails = getCachedDetails();
 
